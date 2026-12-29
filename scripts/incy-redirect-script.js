@@ -28,61 +28,43 @@ function detectTarget() {
 }
 
 const params = new URLSearchParams(window.location.search);
-const url = params.get("url");
+const value = params.get("url") || "";
+const url = /^(?:incy|https?):\/\//i.test(value) ? value : "";
 
 const status = document.getElementById("status");
 const downloadBtn = document.getElementById("downloadBtn");
 const connectBtn = document.getElementById("connectBtn");
 const retryBtn = document.getElementById("retryBtn");
-//   const platformText = document.getElementById("platformText");
+
 const connectText = document.getElementById("connectText");
-const platformMeta = document.getElementById("platformMeta");
-//   const urlMeta = document.getElementById("urlMeta");
 
 const target = detectTarget();
 
 downloadBtn.href = target.url;
-//   platformText.textContent = `Для вашего устройства определена платформа: ${target.label}. Кнопка ниже откроет нужную страницу.`;
-//   platformMeta.textContent = `${target.label} → ${target.url}`;
+document.getElementById("platformText").textContent = `Ваше устройство — ${target.label}.`;
 
 if (url) {
   connectBtn.href = url;
   connectBtn.classList.remove("disabled");
   connectBtn.removeAttribute("aria-disabled");
-  // urlMeta.textContent = url;
-  connectText.textContent = "Если Happ уже установлен, кнопка ниже сразу откроет приложение и начнёт подключение.";
-  status.textContent = "Найдена ссылка подключения. Если Happ установлен, сейчас он откроется автоматически.";
 
-  const meta = document.createElement("meta");
-  meta.httpEquiv = "refresh";
-  meta.content = `3;url=${url}`;
-  document.head.appendChild(meta);
+  connectText.textContent = "Если Incy уже установлен, кнопка ниже сразу откроет приложение и начнёт подключение.";
+  status.textContent = "Найдена ссылка подключения. Если Incy установлен, сейчас он откроется автоматически.";
 
   window.location.href = url;
 } else {
   connectBtn.href = "#";
-  // urlMeta.textContent = "Параметр url не передан";
-  connectText.textContent = "Ссылка подключения не найдена. Сначала установите Happ, затем откройте страницу со ссылкой подключения.";
-  status.textContent = "Параметр url не передан, поэтому автоматическое подключение отключено.";
+
+  connectText.textContent = "Ссылка подключения не найдена. Сначала установите Incy, затем откройте страницу со ссылкой подключения.";
+  status.textContent = "Ссылка отсутствует или имеет неверный формат. Автоматическое подключение отключено.";
   retryBtn.classList.add("disabled");
   retryBtn.disabled = true;
 }
 
-connectBtn.addEventListener("click", function (event) {
-  if (!url) {
-    event.preventDefault();
-    return;
-  }
-  window.location.href = url;
+connectBtn.addEventListener("click", event => {
+  if (!url) event.preventDefault();
 });
 
-retryBtn.addEventListener("click", function () {
-  if (!url) return;
-
-  const meta = document.createElement("meta");
-  meta.httpEquiv = "refresh";
-  meta.content = `3;url=${url}`;
-  document.head.appendChild(meta);
-
-  window.location.href = url;
+retryBtn.addEventListener("click", () => {
+  if (url) window.location.href = url;
 });
