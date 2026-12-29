@@ -1,10 +1,5 @@
 :root {
-    --bg-2: #020805;
-    --panel-strong: rgba(255, 255, 255, 0.05);
-    --stroke: rgba(92, 200, 255, 0.3);
 
-    --accent-strong: #3aaeff;
-    --accent-soft: #88dcff;
     --warning: #ffd66b;
 
     --shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
@@ -13,13 +8,6 @@
     --radius-md: 18px;
     --radius-sm: 14px;
 
-    --bg: #0b0f1a;
-    --panel: rgba(255, 255, 255, 0.05);
-    --panel-border: rgba(255, 255, 255, 0.08);
-    --text: #ffffff;
-    --muted: rgba(255, 255, 255, 0.72);
-    --accent: #5cc8ff;
-    --accent-shadow: rgba(92, 200, 255, 0.35);
 
 }
 
@@ -38,10 +26,7 @@ body {
     "Segoe UI", Roboto, sans-serif;
   color: var(--text);
   line-height: 1.6;
-  background:
-    radial-gradient(120% 90% at 30% 10%, rgba(92, 200, 255, 0.18), transparent 45%),
-    radial-gradient(120% 90% at 70% 0%, rgba(60, 170, 255, 0.16), transparent 50%),
-    linear-gradient(135deg, #06130c 0%, #020805 100%);
+  background: var(--page-background);
   display: flex;
   justify-content: center;
   padding: 20px 14px 40px;
@@ -81,7 +66,7 @@ a {
   pointer-events: none;
   background: radial-gradient(
     140% 120% at 70% 0%,
-    rgba(92, 200, 255, 0.16),
+    rgba(var(--glow), 0.16),
     transparent 55%
   );
 }
@@ -91,8 +76,8 @@ a {
   background:
     linear-gradient(
       135deg,
-      rgba(92, 200, 255, 0.2),
-      rgba(60, 170, 255, 0.14)
+      rgba(var(--glow), 0.2),
+      rgba(var(--shade), 0.14)
     ),
     var(--panel);
 }
@@ -103,8 +88,8 @@ a {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(136, 220, 255, 0.12);
-  border: 1px solid rgba(136, 220, 255, 0.42);
+  background: rgba(var(--highlight), 0.12);
+  border: 1px solid rgba(var(--highlight), 0.42);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
@@ -121,10 +106,10 @@ a {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #04110a;
-  background: linear-gradient(135deg, #88dcff 0%, var(--accent) 55%, #3aaeff 100%);
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 55%, var(--accent-strong) 100%);
   box-shadow:
-    0 0 18px rgba(92, 200, 255, 0.45),
+    0 0 18px rgba(var(--glow), 0.45),
     0 14px 30px rgba(0, 0, 0, 0.45);
 }
 
@@ -147,12 +132,12 @@ h1 {
   margin-top: 16px;
   padding: 14px 15px;
   border-radius: 16px;
-  background: rgba(92, 200, 255, 0.1);
-  border: 1px solid rgba(92, 200, 255, 0.35);
+  background: rgba(var(--glow), 0.1);
+  border: 1px solid rgba(var(--glow), 0.35);
   color: var(--text);
   font-size: 14px;
   line-height: 1.45;
-  box-shadow: 0 0 16px rgba(92, 200, 255, 0.14);
+  box-shadow: 0 0 16px rgba(var(--glow), 0.14);
 }
 
 .stack {
@@ -177,12 +162,12 @@ h1 {
   border-radius: 999px;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(92, 200, 255, 0.95) 0 10px,
-    rgba(92, 200, 255, 0.08) 10px 18px
+    rgba(var(--glow), 0.95) 0 10px,
+    rgba(var(--glow), 0.08) 10px 18px
   );
   box-shadow:
-    0 0 12px rgba(92, 200, 255, 0.5),
-    0 0 28px rgba(34, 197, 122, 0.25);
+    0 0 12px rgba(var(--glow), 0.5),
+    0 0 28px rgba(var(--shade), 0.25);
 }
 
 .connector::after {
@@ -194,12 +179,12 @@ h1 {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #07130d;
-  border: 1px solid rgba(92, 200, 255, 0.38);
+  background: var(--bg);
+  border: 1px solid rgba(var(--glow), 0.38);
   color: var(--accent);
   font-size: 18px;
   font-weight: 700;
-  box-shadow: 0 0 16px rgba(92, 200, 255, 0.3);
+  box-shadow: 0 0 16px rgba(var(--glow), 0.3);
 }
 
 .step {
@@ -208,7 +193,7 @@ h1 {
   background:
     linear-gradient(
       180deg,
-      rgba(92, 200, 255, 0.08),
+      rgba(var(--glow), 0.08),
       rgba(255, 255, 255, 0.02)
     ),
     var(--panel);
@@ -218,7 +203,7 @@ h1 {
 .step:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-  border-color: rgba(92, 200, 255, 0.48);
+  border-color: rgba(var(--glow), 0.48);
 }
 
 .step-top {
@@ -238,7 +223,7 @@ h1 {
   font-size: 17px;
   font-weight: 800;
   color: #fff;
-  box-shadow: 0 0 14px rgba(92, 200, 255, 0.28);
+  box-shadow: 0 0 14px rgba(var(--glow), 0.28);
 }
 
 .step-download .step-number {
@@ -246,7 +231,7 @@ h1 {
 }
 
 .step-connect .step-number {
-  background: linear-gradient(135deg, #c9ffe7 0%, var(--accent) 100%);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 100%);
 }
 
 .step h2 {
@@ -290,8 +275,8 @@ h1 {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-soft), var(--accent-strong));
   box-shadow:
-    0 0 10px rgba(92, 200, 255, 0.65),
-    0 0 22px rgba(34, 197, 122, 0.28);
+    0 0 10px rgba(var(--glow), 0.65),
+    0 0 22px rgba(var(--shade), 0.28);
 }
 
 .actions {
@@ -356,19 +341,19 @@ h1 {
 }
 
 .button.primary {
-  color: #04110a;
-  background: linear-gradient(135deg, #c8ffe7 0%, var(--accent) 55%, var(--accent-strong) 100%);
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 55%, var(--accent-strong) 100%);
   box-shadow:
-    0 0 18px rgba(92, 200, 255, 0.35),
+    0 0 18px rgba(var(--glow), 0.35),
     0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
 .button.secondary {
   color: var(--text);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(92, 200, 255, 0.32);
+  border: 1px solid rgba(var(--glow), 0.32);
   box-shadow:
-    0 0 10px rgba(92, 200, 255, 0.12),
+    0 0 10px rgba(var(--glow), 0.12),
     0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
@@ -394,7 +379,7 @@ h1 {
   padding: 12px 14px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(92, 200, 255, 0.18);
+  border: 1px solid rgba(var(--glow), 0.18);
   color: var(--text);
   font-size: 13px;
   line-height: 1.45;

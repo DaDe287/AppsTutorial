@@ -1,19 +1,4 @@
 :root {
-  --bg: #030a06;
-  --bg-2: #020805;
-  --panel: rgba(255, 255, 255, 0.035);
-  --panel-strong: rgba(255, 255, 255, 0.05);
-  --panel-border: rgba(56, 198, 138, 0.28);
-
-  --text: #ecfff5;
-  --muted: #9cc8b2;
-  --muted-soft: rgba(236, 255, 245, 0.58);
-
-  --accent: #5ae6a1;
-  --accent-strong: #22c57a;
-  --accent-soft: #c9ffe7;
-  --accent-shadow: rgba(56, 198, 138, 0.34);
-
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
   --radius-xl: 22px;
   --radius-lg: 18px;
@@ -40,10 +25,7 @@ body {
     "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--text);
   text-align: center;
-  background:
-    radial-gradient(120% 90% at 30% 10%, rgba(56, 198, 138, 0.18), transparent 45%),
-    radial-gradient(120% 90% at 70% 0%, rgba(23, 148, 103, 0.15), transparent 50%),
-    linear-gradient(135deg, #06130c 0%, #020805 100%);
+  background: var(--page-background);
 }
 
 .box {
