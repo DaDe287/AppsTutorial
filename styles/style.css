@@ -1,0 +1,522 @@
+    :root {
+        /* фон */
+        --bg: #05070a;                          /* глубокий чёрный */
+        --panel: rgba(255, 255, 255, 0.035);    /* холодное стекло */
+        --stroke: rgba(120, 190, 255, 0.28);    /* неоновый контур */
+
+        /* текст */
+        --text: #f2f7ff;                        /* почти белый */
+        --muted: #a9b7d1;                       /* холодный серо-синий */
+
+        /* акценты */
+        --accent: #7dbdff;                      /* основной неон */
+        --accent-strong: #4fa3ff;               /* усиленный неон */
+
+        /* тени */
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+            'Segoe UI', Roboto, sans-serif;
+
+        background:
+            radial-gradient(120% 90% at 30% 10%, rgba(120, 190, 255, 0.18), transparent 45%),
+            radial-gradient(120% 90% at 70% 0%, rgba(80, 140, 255, 0.14), transparent 50%),
+            linear-gradient(135deg, #070a10 0%, #03050a 100%);
+
+        color: var(--text);
+        line-height: 1.7;
+        min-height: 100vh;
+        padding: 32px 18px 48px;
+    }
+
+    /* контейнер */
+    .shell {
+        max-width: 1040px;
+        margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+        position: relative;
+        padding: 28px 28px 32px;
+        margin-bottom: 32px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(120, 190, 255, 0.22),
+                rgba(90, 130, 255, 0.18)
+            ),
+            var(--panel);
+
+        border: 1px solid var(--stroke);
+
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            140% 120% at 70% 0%,
+            rgba(120, 190, 255, 0.45),
+            transparent 55%
+        );
+        pointer-events: none;
+    }
+
+    /* бейдж */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+
+        background: rgba(124, 255, 155, 0.12);
+        border: 1px solid rgba(124, 255, 155, 0.45);
+        color: var(--muted);
+
+        font-size: 0.9rem;
+    }
+
+    /* логотип */
+    .logo {
+        font-size: 2.4rem;
+        margin: 14px 0 8px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+
+        background: linear-gradient(
+            120deg,
+            #ffffff,
+            #9fd0ff
+        );
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        text-shadow:
+            0 0 18px rgba(120, 190, 255, 0.55),
+            0 0 36px rgba(80, 140, 255, 0.45);
+    }
+
+    /* подзаголовок */
+    .subtitle {
+        color: var(--muted);
+        max-width: 660px;
+    }
+
+    /* навигация */
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        color: var(--text);
+        text-decoration: none;
+
+        padding: 12px 16px;
+        border-radius: 12px;
+
+        border: 1px solid rgba(120, 190, 255, 0.55);
+        box-shadow:
+            0 0 18px rgba(120, 190, 255, 0.45),
+            0 12px 28px rgba(0, 0, 0, 0.55);
+
+        transition: all 0.25s ease;
+    }
+
+    nav a::after {
+        background: radial-gradient(
+            120% 80% at 50% 0%,
+            rgba(120, 190, 255, 0.35),
+            transparent 60%
+        );
+    }
+
+    nav a:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent-strong);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    /* сетка */
+    .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        margin-top: 10px;
+    }
+
+    /* секции */
+    section {
+        background: var(--panel);
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.45rem;
+        margin-bottom: 14px;
+
+        background: rgba(120, 190, 255, 0.18);
+        color: var(--accent);
+        border: 1px solid rgba(120, 190, 255, 0.55);
+        box-shadow: 0 0 16px rgba(120, 190, 255, 0.55);
+        border-radius: 10px;
+        padding: 20px;
+
+    }
+
+    .section-title span {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+
+
+        background: rgba(80, 140, 255, 0.22);
+        border: 1px solid rgba(80, 140, 255, 0.55);
+        box-shadow: 0 0 14px rgba(80, 140, 255, 0.45);
+        border-radius: 12px;
+        color: var(--accent);
+    }
+
+    /* заголовки */
+    h3 {
+        margin: 18px 0 10px;
+        font-size: 1.05rem;
+        color: var(--accent);
+    }
+
+    p {
+        color: var(--muted);
+        margin-bottom: 12px;
+    }
+
+    ul {
+        margin: 8px 0 14px 20px;
+        color: var(--text);
+    }
+
+    li {
+        margin-bottom: 8px;
+        color: var(--muted);
+    }
+
+    /* карточки */
+    .card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 14px 16px;
+    }
+
+    /* pill */
+    .pill {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 10px;
+
+        background: rgba(120, 190, 255, 0.18);
+        color: #e8f1ff;
+        border: 1px solid rgba(120, 190, 255, 0.55);
+
+        font-size: 0.9rem;
+    }
+
+    /* callout */
+    .callout {
+        margin: 16px 0;
+        padding: 14px 16px;
+
+        border: 1px solid rgba(120, 190, 255, 0.55);
+        background: rgba(120, 190, 255, 0.18);
+
+        border-radius: 12px;
+        background: rgba(92, 200, 255, 0.18);
+
+        color: var(--text);
+    }
+
+    /* футер */
+    .footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 28px;
+        font-size: 0.95rem;
+    }
+
+    .footer small {
+        color: #b89b82;
+    }
+
+    a {
+        color: var(--accent);
+    }
+
+    /* ======================================
+    📱 МОБИЛЬНЫЙ СТИЛЬ — FTP-VPN
+    ====================================== */
+    @media (max-width: 640px) {
+        body {
+            color: #fff5ec;
+        }
+
+        .hero {
+            padding: 22px 18px 26px;
+            border-radius: 20px;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            text-align: center;
+        }
+
+        .badge {
+            font-size: 0.85rem;
+            margin: 0 auto;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+        }
+
+        section {
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        .section-title span {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+        }
+
+        p,
+        li {
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        .pill {
+            font-size: 0.85rem;
+            padding: 5px 8px;
+        }
+
+        .callout {
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            font-size: 0.9rem;
+        }
+    }
+
+    #legal-note {
+        margin-top: 32px;
+    }
+
+    #contacts {
+        margin-top: 32px;
+    }
+
+    /* ======================================
+    📲 ПЛАНШЕТНЫЙ СТИЛЬ — FTP-VPN
+    ====================================== */
+    @media (min-width: 641px) and (max-width: 1024px) {
+        .hero {
+            padding: 26px;
+            border-radius: 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+        }
+
+        section {
+            padding: 22px;
+            border-radius: 18px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            padding: 12px 14px;
+        }
+    }
+
+    /* ======================================
+    🌅 АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ
+    ====================================== */
+
+    /* базовое состояние */
+    .hero,
+    section,
+    .footer {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: riseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* задержки */
+    .hero {
+        animation-delay: 0.05s;
+    }
+
+    .grid section:nth-child(1) {
+        animation-delay: 0.15s;
+    }
+
+    .grid section:nth-child(2) {
+        animation-delay: 0.25s;
+    }
+
+    #contacts {
+        animation-delay: 0.35s;
+    }
+
+    .footer {
+        animation-delay: 0.45s;
+    }
+
+    @keyframes riseUp {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ======================================
+    ✨ АНИМАЦИИ КНОПОК
+    ====================================== */
+
+    nav a {
+        position: relative;
+        overflow: hidden;
+        will-change: transform;
+    }
+
+    /* лёгкий подъём + свет */
+    nav a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            120% 80% at 50% 0%,
+            rgba(115, 93, 255, 0.35),
+            transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+    }
+
+    nav a:hover::after {
+        opacity: 1;
+    }
+
+    nav a:hover {
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    nav a:active {
+        transform: translateY(0) scale(0.98);
+    }
+
+    /* лёгкая реакция карточек */
+    section,
+    .card {
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    section:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+
+}
+
+/* ======================================
+🎞️ KEYFRAMES
+====================================== */
+
+@keyframes cta-float {
+    0% {
+        transform: translateY(0) scale(1);
+        box-shadow:
+            0 0 16px rgba(92, 200, 255, 0.28),
+            0 0 32px rgba(123, 140, 255, 0.18);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.025);
+        box-shadow:
+            0 0 26px rgba(92, 200, 255, 0.55),
+            0 0 52px rgba(123, 140, 255, 0.35);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        box-shadow:
+            0 0 16px rgba(92, 200, 255, 0.28),
+            0 0 32px rgba(123, 140, 255, 0.18);
+    }
+}
